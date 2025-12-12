@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Learning Hub</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fefce8; /* Yellow-50 */
+            background-image: radial-gradient(#fcd34d 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .btn-press:active {
+            transform: scale(0.99);
+        }
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- CONFIGURATION ---
+        const LEVELS = [
+            { 
+                id: 1, 
+                level: "HSK 1", 
+                title: "Foundation", 
+                desc: "Master 150 basic words for daily life.", 
+                color: "from-amber-400 to-orange-400", 
+                shadow: "shadow-amber-100",
+                icon: "ph-plant",
+                textColor: "text-amber-600",
+                bgColor: "bg-amber-50",
+                borderColor: "group-hover:border-amber-200",
+                url: "https://amberyoung-creator.github.io/HSK1-Word-Master/"
+            },
+            { 
+                id: 2, 
+                level: "HSK 2", 
+                title: "Elementary", 
+                desc: "Expand to 300 words & basic grammar.", 
+                color: "from-emerald-400 to-teal-500", 
+                shadow: "shadow-emerald-100",
+                icon: "ph-tree",
+                textColor: "text-emerald-600",
+                bgColor: "bg-emerald-50",
+                borderColor: "group-hover:border-emerald-200",
+                url: "https://amberyoung-creator.github.io/HSK2-Word-Master/"
+            },
+            { 
+                id: 3, 
+                level: "HSK 3", 
+                title: "Intermediate", 
+                desc: "Reach 600 words for fluent conversation.", 
+                color: "from-indigo-400 to-purple-500", 
+                shadow: "shadow-indigo-100",
+                icon: "ph-mountains",
+                textColor: "text-indigo-600",
+                bgColor: "bg-indigo-50",
+                borderColor: "group-hover:border-indigo-200",
+                url: "https://amberyoung-creator.github.io/HSK3-Word-Game-Hub/"
+            },
+            { 
+                id: 4, 
+                level: "HSK 4", 
+                title: "Upper Intermediate", 
+                desc: "Coming soon! 1200 words challenge.", 
+                color: "from-gray-300 to-gray-400", 
+                shadow: "shadow-gray-100",
+                icon: "ph-lock-key",
+                textColor: "text-gray-400",
+                bgColor: "bg-gray-50",
+                borderColor: "border-transparent",
+                url: "#",
+                locked: true
+            }
+        ];
+
+        // --- COMPONENTS ---
+
+        const Header = () => (
+            <header className="pt-8 pb-4 text-center z-10">
+                <div className="inline-flex items-center justify-center p-3 bg-white rounded-xl shadow-sm mb-2 animate-float">
+                    <i className="ph-fill ph-student text-3xl text-amber-500"></i>
+                </div>
+                <h1 className="text-2xl font-extrabold text-gray-800 tracking-tight">
+                    HSK <span className="bg-gradient-to-r from-amber-500 to-orange-500 text-gradient">Learning Hub</span>
+                </h1>
+            </header>
+        );
+
+        const CompactCard = ({ data }) => {
+            const isLocked = data.locked;
+
+            return (
+                <a 
+                    href={isLocked ? null : data.url}
+                    className={`
+                        relative block group w-full transition-all duration-300
+                        ${isLocked ? 'cursor-not-allowed opacity-70 grayscale-[0.5]' : 'hover:-translate-y-1 cursor-pointer btn-press'}
+                    `}
+                >
+                    {/* Card Body */}
+                    <div className={`
+                        relative bg-white rounded-xl p-4 flex items-center justify-between
+                        border-2 border-transparent ${data.borderColor} shadow-sm hover:shadow-md ${data.shadow}
+                        transition-all duration-300
+                    `}>
+                        
+                        {/* Left: Icon & Text */}
+                        <div className="flex items-center gap-4 flex-grow">
+                            {/* Icon Box */}
+                            <div className={`
+                                w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center text-2xl text-white shadow-sm
+                                bg-gradient-to-br ${data.color}
+                            `}>
+                                <i className={`ph-bold ${data.icon}`}></i>
+                            </div>
+
+                            {/* Text Info */}
+                            <div className="flex flex-col">
+                                <div className="flex items-center gap-2 mb-0.5">
+                                    <h3 className="text-lg font-bold text-gray-800 leading-none">
+                                        {data.title}
+                                    </h3>
+                                    <span className={`
+                                        text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md
+                                        ${data.bgColor} ${data.textColor}
+                                    `}>
+                                        {data.level}
+                                    </span>
+                                </div>
+                                <p className="text-xs text-gray-500 font-medium leading-tight max-w-[200px] sm:max-w-xs">
+                                    {data.desc}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Right: Action Arrow or Lock */}
+                        <div className="flex-shrink-0 ml-2">
+                            {isLocked ? (
+                                <i className="ph-bold ph-lock-simple text-gray-300 text-xl"></i>
+                            ) : (
+                                <div className={`
+                                    w-8 h-8 rounded-full flex items-center justify-center transition-colors
+                                    bg-gray-50 text-gray-300 group-hover:bg-gray-800 group-hover:text-white
+                                `}>
+                                    <i className="ph-bold ph-caret-right text-lg"></i>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </a>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="py-6 text-center text-gray-300 text-[10px] font-bold uppercase tracking-widest">
+                <p>© Chinese Learning journey with Amber lǎoshī</p>
+                <p class="text-xs mt-1">Powered By Co</p>
+            </footer>
+        );
+
+        // --- MAIN APP ---
+        const App = () => {
+            return (
+                <div className="min-h-screen flex flex-col max-w-md mx-auto px-4">
+                    <Header />
+                    
+                    <main className="flex-grow flex flex-col justify-center pb-4 space-y-3">
+                        {LEVELS.map(level => (
+                            <CompactCard key={level.id} data={level} />
+                        ))}
+                    </main>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
